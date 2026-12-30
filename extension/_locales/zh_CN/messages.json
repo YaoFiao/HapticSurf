@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "触感冲浪 HapticSurf",
+    "description": "Extension name shown in Simplified Chinese"
+  },
+  "extDescription": {
+    "message": "开源免费的罗技MX Master 4网页悬停与交互触觉反馈扩展，基于Haptic Web Plugin本地低延迟通信。",
+    "description": "Short summary of the extension in Simplified Chinese"
+  }
+}

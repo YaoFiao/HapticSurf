@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "HapticSurf",
+    "description": "Extension name shown in Chromium browsers"
+  },
+  "extDescription": {
+    "message": "Free, open-source web hover and interaction haptics for Logitech MX Master 4 via Haptic Web Plugin.",
+    "description": "Short summary of the extension"
+  }
+}

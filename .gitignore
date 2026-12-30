@@ -1,0 +1,21 @@
+# Build artifacts (upload to GitHub Releases rather than committing)
+dist/
+*.zip
+*.crx
+*.pem
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs & local scratch
+*.log
+.env
+.env.*
+node_modules/

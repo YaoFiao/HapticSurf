@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HapticSurf</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo-dot"></div>
+        <div class="brand-text">
+          <h1 id="appTitle">HapticSurf</h1>
+          <p class="subtitle" id="appSubtitle">MX Master 4 · Web Haptics</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="lang-btn" id="langToggleBtn" type="button" title="Switch language">中文</button>
+        <label class="switch" id="masterSwitchLabel" title="Master switch">
+          <input type="checkbox" id="enabledToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <section class="status-panel" id="statusPanel">
+      <button class="status-bar" id="statusBar" type="button" title="Click to recheck local connection">
+        <span class="status-indicator" id="statusDot"></span>
+        <span class="status-text" id="statusText">Checking Haptic Web Plugin...</span>
+        <span class="status-refresh" id="statusRefresh">Recheck</span>
+      </button>
+      <div class="troubleshoot-box hidden" id="troubleshootBox">
+        <div class="troubleshoot-title" id="troubleshootTitle">Quick checks:</div>
+        <ul class="troubleshoot-list">
+          <li id="troubleshootLogi"></li>
+          <li id="troubleshootProxy"></li>
+        </ul>
+      </div>
+    </section>
+
+    <main id="controlsArea">
+      <section class="card">
+        <div class="section-title" id="presetsTitle">Feel Presets</div>
+        <div class="preset-row" id="presetRow">
+          <button class="preset-btn" data-preset="light" type="button">Light Glide</button>
+          <button class="preset-btn" data-preset="crisp" type="button">Crisp Click</button>
+          <button class="preset-btn" data-preset="soft" type="button">Soft Damp</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="row-between">
+          <div class="item-header">
+            <div class="item-title" id="hoverTitle">Web Hover Haptics</div>
+            <div class="item-desc" id="hoverDesc">Trigger on links, buttons, and interactive controls</div>
+          </div>
+          <label class="switch small">
+            <input type="checkbox" id="hoverEnabled" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="control-group" id="hoverDetails">
+          <div class="field-row" id="hoverWaveformRow">
+            <label for="hoverWaveform" id="hoverWaveformLabel">Links &amp; buttons waveform</label>
+            <div class="select-with-btn">
+              <select id="hoverWaveform"></select>
+              <button class="mini-btn" id="testHoverBtn" type="button">Test</button>
+            </div>
+          </div>
+
+          <div class="field-row" id="inputWaveformRow">
+            <label for="inputHoverWaveform" id="inputWaveformLabel">Inputs &amp; forms waveform</label>
+            <div class="select-with-btn">
+              <select id="inputHoverWaveform"></select>
+              <button class="mini-btn" id="testInputHoverBtn" type="button">Test</button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <label for="cooldownRange">
+              <span id="cooldownLabel">Debounce cooldown</span>
+              <span class="value-tag" id="cooldownVal">55ms</span>
+            </label>
+            <input type="range" id="cooldownRange" min="20" max="180" step="5" value="55" />
+          </div>
+
+          <div class="check-grid">
+            <label class="check-item">
+              <input type="checkbox" id="hoverLinksAndButtons" />
+              <span id="targetLinksButtons">Links &amp; buttons</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="hoverInputs" />
+              <span id="targetInputs">Inputs &amp; forms</span>
+            </label>
+            <label class="check-item full">
+              <input type="checkbox" id="muteWhileScrolling" />
+              <span id="muteScrolling">Mute hover while scrolling (recommended)</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="row-between">
+          <div class="item-header">
+            <div class="item-title" id="clickTitle">Web Click Haptics</div>
+            <div class="item-desc" id="clickDesc">Keep off with Thrum Haptics to avoid double buzz</div>
+          </div>
+          <label class="switch small">
+            <input type="checkbox" id="clickEnabled" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="control-group hidden" id="clickDetails">
+          <div class="field-row">
+            <label for="clickWaveform" id="clickWaveformLabel">Click waveform</label>
+            <div class="select-with-btn">
+              <select id="clickWaveform"></select>
+              <button class="mini-btn" id="testClickBtn" type="button">Test</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="row-between">
+          <div class="site-info">
+            <div class="item-title" id="siteTitle">Current Site</div>
+            <div class="item-desc host-name" id="currentHostText">Per-site control unavailable on this page</div>
+          </div>
+          <button class="site-btn" id="toggleHostBtn" type="button" disabled>Pause here</button>
+        </div>
+        <div class="disabled-list" id="disabledHostsList"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span class="tip" id="footerTip">Adjust strength in Logi Options+ Haptics</span>
+      <button class="link-btn" id="resetBtn" type="button">Reset defaults</button>
+    </footer>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
